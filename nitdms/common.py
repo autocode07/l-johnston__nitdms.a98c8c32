@@ -217,16 +217,6 @@ class Channel(TdmsObject):
         if self._data is None:
             self._data = self._get_data()
         data = self._data
-        if hasattr(self, "wf_start_time"):
-            attributes = {}
-            for k, v in self.__dict__.items():
-                if not k.startswith("_"):
-                    attributes[k] = v
-            wf_start_time = attributes.pop("wf_start_time", 0.0)
-            wf_increment = attributes.pop("wf_increment", 1.0)
-            wf = WaveformDT(data, wf_increment, wf_start_time)
-            wf.set_attributes(**attributes)
-            return wf
         return data
 
     def _get_data(self):

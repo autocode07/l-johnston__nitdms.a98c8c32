@@ -26,7 +26,7 @@ from nitdms.exceptions import (
 )
 
 
-class TdmsFile(TdmsObject):
+class TdmsFile():
     """TDMS file object containing all groups, channels, properties and data
 
     Upon instantiation, the class loads the TDMS file into memory and discovers

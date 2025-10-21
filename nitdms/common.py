@@ -231,10 +231,6 @@ class Channel(TdmsObject):
 
     def _get_data(self):
         data = []
-        try:
-            n_values = self._segments[0].count
-        except IndexError:
-            n_values = 0
         uniform = True
         for segment in self._segments:
             if segment.count != n_values:

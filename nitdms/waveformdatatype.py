@@ -42,8 +42,20 @@ class WaveformDT(np.ndarray):
     # pylint: disable=attribute-defined-outside-init
     # pylint: disable=invalid-name
     def __array_finalize__(self, obj):
-        self.t0 = getattr(obj, "t0", 0.0)
-        self.dt = getattr(obj, "dt", 1.0)
+        """TODO: Implement this function"""
+        if obj is None:
+            return
+    
+        # Copy essential waveform attributes from the parent object
+        self.t0 = getattr(obj, 't0', None)
+        self.dt = getattr(obj, 'dt', None)
+    
+        # Copy any additional custom attributes that might have been set
+        # We need to be careful not to copy standard ndarray attributes
+        if hasattr(obj, '__dict__'):
+            for attr_name, attr_value in obj.__dict__.items():
+                if not hasattr(self, attr_name):
+                    setattr(self, attr_name, attr_value)
 
     def __repr__(self):
         t0 = self.t0 if isinstance(self.t0, Number) else 0.0

@@ -198,11 +198,8 @@ class Channel(TdmsObject):
     """Channel object for channel properties and data"""
 
     def __init__(self, name):
-        self._name = name
-        self._buffer = bytes()
-        self._segments = []
-        self._data = None
-        self._scales = {}
+        """TODO: Implement this function"""
+        self.name = name
 
     def __iter__(self):
         for sample in self.data:
